@@ -1,0 +1,111 @@
+#Question 1: Makola Market Inventory System
+Inventory = {
+    "Tomato": {
+        "stock": 150,
+        "price_per_unit": 5.0},
+    "Onion": {
+        "stock": 80,
+        "price_per_unit": 3.5},
+    "Garden eggs": {
+        "stock": 200,
+        "price_per_unit": 1.0} 
+}  
+print("Welcome to Makola Market Inventory")
+while True:
+    print("Menu:")
+    print("1. View Inventory")
+    print("2. Purchase Item")
+    print("3. Exit")
+    
+    choice = input("Enter your choice (1/2/3): ")
+    
+    if choice == "1":
+        view_inventory():
+            "Display available items in inventory"
+            print(f"{item}: {stock}, units @ ${price_per_unit}")
+    elif choice == "2":
+        purchase_item():
+            "What item do you want to buy?"
+            print("1. Tomato")
+            print("2. Onion")
+            print("3. Garden eggs")
+            item_choice = input("Enter item number: ")
+            quantity = int(input("Enter quantity: "))
+            if item_choice == "1":
+                item = "Tomato"
+            elif item_choice == "2":
+                item = "Onion"
+            elif item_choice == "3":
+                item = "Garden eggs"
+            else:
+                print("Invalid item choice.")
+                continue
+            
+    elif choice == "3":
+        print("Thank you for visiting Makola Market.")
+        break
+    else:
+        print("Invalid choice. Please select a valid option.")
+
+while True:
+    print("Menu:")
+    print("1. View Inventory")
+    print("2. Purchase Item")
+    print("3. Exit")
+    
+    choice = input("Enter your choice (1/2/3): ")
+    
+    if choice == "1":
+        view_inventory()
+    elif choice == "2":
+        purchase_item()
+        
+        
+#Question 2: Ghana Water Company Bill Calculator
+    service_charge = 15.0
+    consumption = input("Total water consumption in cubic meters: ")
+    consumption_cost = 0.0
+    if consumption <= 15:
+    consumption_cost  = consumption * 0.90    
+    elif consumption <= 30:
+        consumption_cost = (15 * 0.90) + ((consumption - 15) * 1.50)
+    else:
+        consumption_cost = (15 * 0.90) + (15 * 1.50) + ((consumption - 30) * 2.00)
+    total_bill = consumption_cost + service_charge
+    print(f"Total water bill: ${total_bill:.round(2)}")
+    
+    
+#Question 3: Traffic Speed Analyer for Road Safety     
+    recorded_speeds = [95, 110, 100, 85, 125, 90, 105, 115, 70, 130, 99, 101, 88]
+    SPEED_LIMIT = 100
+
+    speeding_violations = []
+
+
+    for speed in recorded_speeds:
+    if speed > SPEED_LIMIT:
+        print(f"WARNING: Vehicle recorded at {speed} km/h. Exceeded limit of {SPEED_LIMIT} km/h.")
+        speeding_violations.append(speed)
+
+    total_vehicles = len(recorded_speeds)
+    total_violations = len(speeding_violations)
+
+    speed_sum = 0
+    for speed in recorded_speeds:
+    speed_sum += speed
+
+    average_speed = speed_sum / total_vehicles
+
+
+    percentage_speeding = (total_violations / total_vehicles) * 100
+
+
+    print("\n--- Speed Analysis Summary ---")
+    print(f"Total vehicles recorded: {total_vehicles}")
+    print(f"Total speeding violations: {total_violations}")
+    print(f"Percentage speeding: {percentage_speeding:.2f}%")
+    print(f"Average speed: {average_speed:.2f} km/h")
+
+
+    focused_segment = recorded_speeds[2:8]
+    print("\nSpeeds for focused inspection segment (3rd to 8th vehicle):", focused_segment)
